@@ -256,6 +256,106 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &533952935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 533952937}
+  - component: {fileID: 533952936}
+  m_Layer: 0
+  m_Name: TestBlocks
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &533952936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533952935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63ff5cf9974f54c3195c700de6672af3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestBlocks
+  ball1: {fileID: 1237418594}
+  ball2: {fileID: 995157405}
+  onNight:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1433503718}
+        m_TargetAssemblyTypeName: BreakableBlock, Assembly-CSharp
+        m_MethodName: SetDay
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 968269632}
+        m_TargetAssemblyTypeName: BreakableBlock, Assembly-CSharp
+        m_MethodName: SetDay
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onDay:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 968269632}
+        m_TargetAssemblyTypeName: BreakableBlock, Assembly-CSharp
+        m_MethodName: SetDay
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1433503718}
+        m_TargetAssemblyTypeName: BreakableBlock, Assembly-CSharp
+        m_MethodName: SetDay
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+--- !u!4 &533952937
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533952935}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.42889, y: 0.28381, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -340,6 +440,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &968269632 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1775564456470136607, guid: bf4683c5e27804b288bee380a3031d82, type: 3}
+  m_PrefabInstance: {fileID: 1530373283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb08f4eb339f47c691ecf6bc9bd5136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakableBlock
+--- !u!1 &995157405 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7148024101606641610, guid: 4cc4caa8c57a742ebbf425332f6e31d2, type: 3}
+  m_PrefabInstance: {fileID: 1117311040}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1117311040
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -392,11 +508,31 @@ PrefabInstance:
       propertyPath: m_Name
       value: player (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7148024101606641610, guid: 4cc4caa8c57a742ebbf425332f6e31d2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4cc4caa8c57a742ebbf425332f6e31d2, type: 3}
+--- !u!1 &1237418594 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7148024101606641610, guid: 4cc4caa8c57a742ebbf425332f6e31d2, type: 3}
+  m_PrefabInstance: {fileID: 8156765370548319398}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1433503718 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1775564456470136607, guid: bf4683c5e27804b288bee380a3031d82, type: 3}
+  m_PrefabInstance: {fileID: 8013041389106197570}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb08f4eb339f47c691ecf6bc9bd5136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakableBlock
 --- !u!1001 &1530373283
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -563,6 +699,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: player
       objectReference: {fileID: 0}
+    - target: {fileID: 7148024101606641610, guid: 4cc4caa8c57a742ebbf425332f6e31d2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -578,3 +718,4 @@ SceneRoots:
   - {fileID: 8156765370548319398}
   - {fileID: 1530373283}
   - {fileID: 1117311040}
+  - {fileID: 533952937}
