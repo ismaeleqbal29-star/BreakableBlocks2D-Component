@@ -2,11 +2,12 @@
 This Pakage contains a component that makes blocks break when something hits them from any angle however it only happens when the game thinks it is night, to make sure it works there is a test script that drops balls onto the blocks, one ball when it is day so the block doesn't break and one at night so the block breaks
 
 ## Example Scene
-Open the scene `ExampleBlocks` inside of the `Scenes` folder, this shows two blocks inside of the scene and two balls that have been turned off for now.
+Open the scene `ExampleBlocks` inside of the `Scenes` folder inside of the `Component2-BreakableBlocks` folder, this shows two blocks inside of the scene and two balls that have been turned off for now.
 
 ## Scripts
 ### BreakableBlocks
-This Script takes advantage of `Unity Events` to make this quite simple which is nice, to make the blocks break, I created an `Event` called `hit`, as shown:
+This Script takes advantage of `Unity Events` to make this quite simple which is nice, to make the blocks break, it can be found inside of the `BlocksComponent` folder which is inside the `Scripts` folder inside of the `Component2-BreakableBlocks` folder.
+I created an `Event` called `hit`, as shown:
 
 ```.cs
 [SerializeField]
@@ -50,3 +51,37 @@ The `!isDay` means that it is not day as the ! means not or false.
 This Component is now done, next I'll explain the test script we made to make sure it would only trigger at night.
 
 ### TestBlocks
+
+This script was used to test the breakable blocks component, it is found inside the `TestExample` folder which is inside the `Scripts` folder inside of the `Component2-BreakableBlocks` folder.
+it activates two balls at different intervals that then drop onto the blocks, when the first one drops, it is day so it just lands on top of the block and then when the second one drops, it is night so when it hits the block, the blocks breaks. 
+
+This test script uses Unity Events to turn the balls on and also to simulate the timer components day night cycle.
+
+```.cs
+ [SerializeField]
+    private GameObject ball1;
+
+    [SerializeField]
+    private GameObject ball2;
+
+    [SerializeField]
+   private UnityEvent onNight;
+   [SerializeField]
+   private UnityEvent onDay;
+```
+
+It also uses a `Coroutine` to wait a few seconds before changing between times of day and dropping the balls, it will wait a few seconds, then change the time of day to day as by default it starts at night and subsequently after drop the ball, then wait few more seconds and then change back to night and drop the other ball:
+
+```.cs
+ IEnumerator Start()
+    {
+        yield return new WaitForSeconds (1f);
+        onDay?.Invoke();
+        ball1.SetActive (true);
+        yield return new WaitForSeconds (1f);
+        onNight?.Invoke();
+        ball2.SetActive (true);
+
+    }
+```
+This test script was then attached to an empty game object in the hierachy. Then in the Unity Events, there is an onNight and onDay Event, in which you must  
