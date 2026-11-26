@@ -84,4 +84,4 @@ It also uses a `Coroutine` to wait a few seconds before changing between times o
 
     }
 ```
-This test script was then attached to an empty game object in the hierachy. Then in the Unity Events, there is an onNight and onDay Event, in which you must  
+This test script was then attached to an empty game object in the hierachy. Then in the Unity Events, there is an onNight and onDay Event, in which you must link the `blocks` which are in the hierachy and then select the correct function, which in my case is the `BreakableBlocks.SetDay`, then to make sure that the blocks dissapear at the right time, in the events there will be a checkbox, for onNight you leave the box unchecked and for onDay you check it, I believe this means that when the function runs, if the box is unchecked, the block will be deactivated and if it is checked then it will stay active.  
