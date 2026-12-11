@@ -68,3 +68,8 @@ Create the blocks you wish to break on impact and attach the script to them, als
 Then create an empty game object and attach either your timer script or in my case, the test script. You can call this object whatever you want, I called mine `TestBlocks`. When you attach your script to object, two Unity Events should appear called `OnNight()` and `OnDay()`, in my case, two other slots appear for the two balls, if you just use a timer script they want appear but if you are using my test script, just drag the balls into the slots.
 
 Inside both of the Unity Events, drag in the block objects and set the function to `BreakableBlocks.SetDay`, and that's it, when you then press play, after a few seconds, a ball will appear and land on the first block, nothing will happen to that block because it is during the day but then after a few seconds the second ball will drop because according to the timer it is night, the block it hits will break.
+
+## How to Expand?
+At the moment, the blocks will break if anything with a collider hits them whether it be the player or an enemy, so a way to expand on it would be to make it so that only if for example the player hits them do they break. Another thing could be to add a particle system so that when the break, you could have some breaking particle effect.
+
+Anothing could be to make only break if hit from a specific side, I needed them to be broken no matter what side you hit them from but you could code it to specify which side it needs to be from to be broken.
