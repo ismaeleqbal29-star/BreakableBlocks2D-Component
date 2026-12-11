@@ -4,16 +4,10 @@ using UnityEngine.Events;
 
 public class TestBlocks : MonoBehaviour
 {
-    [SerializeField]
-    private GameObject ball1;
-
-    [SerializeField]
-    private GameObject ball2;
-
-    [SerializeField]
-   private UnityEvent onNight;
-   [SerializeField]
-   private UnityEvent onDay;
+    [SerializeField] private GameObject ball1;
+    [SerializeField] private GameObject ball2;
+    [SerializeField] private UnityEvent onNight;
+    [SerializeField] private UnityEvent onDay;
     IEnumerator Start()
     {
         yield return new WaitForSeconds (1f);
@@ -23,11 +17,5 @@ public class TestBlocks : MonoBehaviour
         onNight?.Invoke();
         ball2.SetActive (true);
 
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
