@@ -73,3 +73,6 @@ Inside both of the Unity Events, drag in the block objects and set the function 
 At the moment, the blocks will break if anything with a collider hits them whether it be the player or an enemy, so a way to expand on it would be to make it so that only if for example the player hits them do they break. Another thing could be to add a particle system so that when the break, you could have some breaking particle effect.
 
 Anothing could be to make only break if hit from a specific side, I needed them to be broken no matter what side you hit them from but you could code it to specify which side it needs to be from to be broken.
+
+[Note]
+See InDepthDoc for more info on the code itself.
